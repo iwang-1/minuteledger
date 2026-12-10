@@ -1,6 +1,4 @@
-"""Run ledger.py's CLI, but terminate the process (os._exit, no cleanup, no commit) immediately before the
-Nth SQL statement it would execute, where N comes from MINUTELEDGER_CRASH_AT. With no N it runs normally and
-prints the statement count to stderr, so a test can sweep crash points across a whole run."""
+"""Run ledger.py's CLI, but terminate the process (os._exit, no cleanup, no commit) immediately before the Nth SQL statement it would execute, where N comes from MINUTELEDGER_CRASH_AT."""
 import os
 import sqlite3
 import sys
