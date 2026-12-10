@@ -1,5 +1,8 @@
 # MinuteLedger
 
+[![CI](https://github.com/iwang-1/minuteledger/actions/workflows/verify.yml/badge.svg)](https://github.com/iwang-1/minuteledger/actions/workflows/verify.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![dependencies: standard library only](https://img.shields.io/badge/dependencies-stdlib_only-brightgreen)](#)
 
 A local stream processor for measurements that can be corrected after a window has already been published. It keeps a durable changelog of window sums and counts. Consumers checkpoint a sequence number and apply newer revisions by window start.
