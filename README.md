@@ -28,6 +28,8 @@ python3 -m unittest discover -v
 
 Two readings first produce a sum of 50 in the first minute. A timestamp correction moves one reading into the next minute, reducing the first sum to 30. A deletion reduces it to zero. At watermark 180 the first window closes permanently. The last record tries to restore a deleted reading there and receives a too_late disposition. Replaying the same input file resumes from its committed cursor. [Input](examples/corrections.jsonl) · [Expected change feed](examples/changes.jsonl)
 
+Global options go before the subcommand: `--db PATH` (default `ledger.sqlite`), `--width N` (window length, default 60) and `--grace N` (correction period after a window ends, default 120). Width and grace are stored with the database, so later runs must pass the same values.
+
 ## Processing semantics
 
 - Windows are half-open intervals aligned to integer event time. At the end watermark, an existing window becomes published and receives a snapshot. Late changes emit a new full snapshot with a higher revision. At end plus grace the window becomes final. A watermark jump can publish a final snapshot directly.
